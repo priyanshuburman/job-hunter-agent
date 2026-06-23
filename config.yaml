@@ -1,0 +1,91 @@
+# =============================================================================
+# JOB HUNTER AGENT - CONFIGURATION
+# =============================================================================
+# Customize this file with YOUR details before running the agent.
+# =============================================================================
+
+# ─── YOUR PROFILE ────────────────────────────────────────────────────────────
+profile:
+  name: "Your Name"
+  email: "your.email@gmail.com"
+  location: "Your City, Country"
+  max_yoe: 2  # Only show jobs requiring ≤ this many years of experience
+  graduation_year: 2024
+
+# ─── TARGET ROLES (What jobs are you looking for?) ───────────────────────────
+# Add or remove roles as needed. The agent searches for each one.
+target_roles:
+  - "Software Engineer"
+  - "Frontend Developer"
+  - "Backend Developer"
+  - "Full Stack Developer"
+  - "Data Analyst"
+  # Add your target roles here...
+
+# ─── SKILLS TO MATCH (Higher match in JD = higher score) ────────────────────
+preferred_skills:
+  - "python"
+  - "javascript"
+  - "sql"
+  - "react"
+  - "node.js"
+  # Add your skills here...
+
+# ─── EXCLUDE THESE FROM RESULTS ──────────────────────────────────────────────
+# Jobs with these words in the title will be skipped automatically.
+exclude_keywords:
+  - "Senior"
+  - "Lead"
+  - "Principal"
+  - "Staff"
+  - "Director"
+  - "VP"
+  - "Head of"
+  - "Architect"
+
+# ─── LOCATION PREFERENCES ────────────────────────────────────────────────────
+locations:
+  - "Remote"
+  - "Bengaluru"
+  - "Mumbai"
+  - "Delhi"
+  - "Hyderabad"
+  - "Pune"
+  - "India"
+
+# ─── JOB SOURCES ─────────────────────────────────────────────────────────────
+sources:
+  linkedin:
+    enabled: true
+    max_pages: 3  # Pages to scrape per role (more pages = more jobs but slower)
+
+  naukri:
+    enabled: false  # Requires non-headless browser. Enable if you can watch it run.
+    max_pages: 3
+
+  indeed:
+    enabled: true
+    max_pages: 3
+    country: "india"  # Change to your country
+
+# ─── LLM CONFIGURATION (Ollama - free & local) ──────────────────────────────
+llm:
+  provider: "ollama"
+  model: "llama3.1:8b"  # Or "llama3.2:3b" for faster but less accurate filtering
+  base_url: "http://localhost:11434"
+  temperature: 0.1
+
+# ─── GOOGLE SHEETS (Optional) ────────────────────────────────────────────────
+google_sheets:
+  spreadsheet_name: "Job Applications Tracker"
+  worksheet_name: "Filtered Jobs"
+  credentials_file: "credentials/google_service_account.json"
+
+# ─── SCRAPING SETTINGS ───────────────────────────────────────────────────────
+scraping:
+  headless: true  # Set to false to see the browser in action
+  delay_min: 2  # Min seconds between actions (anti-bot protection)
+  delay_max: 5  # Max seconds between actions
+  timeout: 30000  # Page load timeout in ms
+  max_jobs_per_source: 50  # Max jobs to fetch per source per run
+  posted_within_hours: 24  # Only jobs posted in last N hours

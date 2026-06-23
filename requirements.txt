@@ -1,0 +1,9 @@
+playwright==1.49.1
+gspread==6.1.4
+google-auth==2.37.0
+google-auth-oauthlib==1.2.1
+ollama==0.4.4
+pyyaml==6.0.2
+python-dotenv==1.0.1
+beautifulsoup4==4.12.3
+rich==13.9.4

@@ -1,0 +1,26 @@
+# Credentials & secrets
+.env
+credentials/*.json
+credentials/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Output data (user-specific)
+output_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Kiro
+.kiro/
